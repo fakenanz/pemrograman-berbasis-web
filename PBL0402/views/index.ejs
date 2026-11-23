@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mobil - PBL0402</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Data Mobil</h1>
+        <p>Kelola data mobil menggunakan Express.js dan SQLite.</p>
+        <p>
+            <a href="/cars/add" class="add-button">+ Tambah Mobil</a>
+        </p>
+
+        <form action="/" method="GET" class="search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Cari nama, merek, atau model mobil..."
+                value="<%= search %>"
+            >
+            <button type="submit">Search</button>
+            <a href="/">Reset</a>
+        </form>
+
+        <p>Total hasil: <strong><%= cars.length %></strong></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Merek</th>
+                    <th>Model</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (cars.length === 0) { %>
+                    <tr>
+                        <td colspan="6">Data mobil tidak ditemukan.</td>
+                    </tr>
+                <% } %>
+
+                <% cars.forEach((car) => { %>
+                    <tr>
+                        <td><%= car.id %></td>
+                        <td><%= car.carname %></td>
+                        <td><%= car.carbrand %></td>
+                        <td><%= car.carmodel %></td>
+                        <td><%= car.carprice %></td> 
+                        <td class="actions">
+                            <a href="/cars/edit/<%= car.id %>" class="edit-button">Edit</a>
+
+                            <form
+                                action="/cars/delete/<%= car.id %>"
+                                method="POST"
+                                onsubmit="return confirm('Yakin ingin menghapus mobil ini?');"
+                            >
+                                <button type="submit" class="delete-button">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

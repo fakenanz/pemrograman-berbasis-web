@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Mobil</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Edit Mobil</h1>
+        <p>Ubah informasi mobil yang dipilih.</p>
+
+        <form action="/cars/edit/<%= car.id %>" method="POST" class="car-form">
+            <label for="carname">Nama Mobil</label>
+            <input
+                id="carname"
+                name="carname"
+                type="text"
+                value="<%= car.carname %>"
+                required
+            >
+
+            <label for="carbrand">Merek</label>
+            <input
+                id="carbrand"
+                name="carbrand"
+                type="text"
+                value="<%= car.carbrand %>"
+                required
+            >
+
+            <label for="carmodel">Model</label>
+            <input
+                id="carmodel"
+                name="carmodel"
+                type="text"
+                value="<%= car.carmodel %>"
+                required
+            >
+
+            <label for="carprice">Harga</label>
+            <input
+                id="carprice"
+                name="carprice"
+                type="number"
+                min="0"
+                step="any"
+                value="<%= car.carprice %>"
+                required
+            >
+
+            <button type="submit">Simpan Perubahan</button>
+            <a href="/">Kembali</a>
+        </form>
+    </main>
+</body>
+</html>
