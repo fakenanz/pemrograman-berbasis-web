@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ appType }} | Car Project</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>Monolith | Car Project</h1>
+          <h3>
+            <a href="{{ url_for('createcar') }}">Create</a> /
+            <a href="{{ url_for('readcar') }}">Read</a> /
+            <a href="{{ url_for('updatecar') }}">Update</a> /
+            <a href="{{ url_for('deletecar') }}">Delete</a> /
+            <a href="{{ url_for('searchcar') }}">Search</a>
+          </h3>
+        </div>
+      </div>
+
+      <hr />
+      <h4>Update Car Data</h4>
+
+      <form action="{{ url_for('updatecar') }}" method="GET">
+        <div class="form-group">
+          <label for="carName">Pilih Nama Mobil</label>
+          <select class="form-control" id="carName" name="carName" required>
+            <option value="">-- Pilih Mobil --</option>
+
+            {% for item in cars %}
+            <option value="{{ item.carname }}"
+              {% if selected and selected.carname == item.carname %}selected{% endif %}>
+              {{ item.carname }} - {{ item.carbrand }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <br />
+        <button type="submit" class="btn btn-primary">Pilih Mobil</button>
+      </form>
+
+      {% if selected %}
+      <hr />
+      <h4>Ubah Data Mobil</h4>
+
+      <form action="{{ url_for('updatecarsave') }}" method="POST">
+        <input type="hidden" name="oldCarName" value="{{ selected.carname }}" />
+
+        <div class="form-group">
+          <label for="newCarName">Nama Mobil</label>
+          <input
+            type="text"
+            class="form-control"
+            id="newCarName"
+            name="carName"
+            value="{{ selected.carname }}"
+            required
+          />
+        </div>
+        <br />
+
+        <div class="form-group">
+          <label for="carBrand">Merek Mobil</label>
+          <input
+            type="text"
+            class="form-control"
+            id="carBrand"
+            name="carBrand"
+            value="{{ selected.carbrand }}"
+            required
+          />
+        </div>
+        <br />
+
+        <div class="form-group">
+          <label for="carModel">Model Mobil</label>
+          <input
+            type="text"
+            class="form-control"
+            id="carModel"
+            name="carModel"
+            value="{{ selected.carmodel }}"
+            required
+          />
+        </div>
+        <br />
+
+        <div class="form-group">
+          <label for="carPrice">Harga Mobil</label>
+          <input
+            type="text"
+            class="form-control"
+            id="carPrice"
+            name="carPrice"
+            value="{{ selected.carprice }}"
+            required
+          />
+        </div>
+        <br />
+
+        <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+      </form>
+      {% endif %}
+    </div>
+    <script src="../static/js/bootstrap.min.js"></script>
+  </body>
+</html>
